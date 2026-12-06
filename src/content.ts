@@ -120,16 +120,12 @@ export const content = {
     projectSlots: {
       dotnet: [
         {
-          title: "Backend API",
-          body: "Space reserved for a C#/.NET API project with endpoints, persistence, validation and deployment notes.",
-        },
-        {
-          title: "Data-driven service",
-          body: "A future case study for Oracle, data modelling, business rules and maintainable backend logic.",
-        },
-        {
-          title: "Cloud-ready system",
-          body: "A slot for an architecture-oriented project: authentication, configuration, monitoring or CI/CD.",
+          title: "Cinema API",
+          body: "REST API for managing cinema screenings and ticket sales. The project defines the domain, use cases, HTTP contract and business rules for scheduling, availability, cancellations and capacity.",
+          meta: "In development · ASP.NET Core",
+          tags: ["C#", ".NET 10", "REST API", "OpenAPI"],
+          repository: "https://github.com/SamuelRodri/cinema-api",
+          linkLabel: "View repository",
         },
       ],
       game: [
@@ -303,16 +299,12 @@ export const content = {
     projectSlots: {
       dotnet: [
         {
-          title: "API backend",
-          body: "Espacio reservado para un proyecto de API en C#/.NET con endpoints, persistencia, validación y notas de despliegue.",
-        },
-        {
-          title: "Servicio orientado a datos",
-          body: "Futuro caso de estudio para Oracle, modelado de datos, reglas de negocio y lógica backend mantenible.",
-        },
-        {
-          title: "Sistema preparado para cloud",
-          body: "Un espacio para un proyecto de arquitectura: autenticación, configuración, monitorización o CI/CD.",
+          title: "Cinema API",
+          body: "API REST para gestionar sesiones de cine y venta de entradas. El proyecto define el dominio, los casos de uso, el contrato HTTP y las reglas de negocio de programación, disponibilidad, cancelaciones y aforo.",
+          meta: "En desarrollo · ASP.NET Core",
+          tags: ["C#", ".NET 10", "API REST", "OpenAPI"],
+          repository: "https://github.com/SamuelRodri/cinema-api",
+          linkLabel: "Ver repositorio",
         },
       ],
       game: [

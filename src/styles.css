@@ -692,6 +692,69 @@ p {
 .project-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+.dotnet-project-grid { grid-template-columns: minmax(0, 1fr); }
+
+.dotnet-project-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px 28px;
+  align-items: start;
+  min-height: 280px;
+}
+
+.dotnet-project-card > span,
+.dotnet-project-card > small,
+.dotnet-project-card > h3,
+.dotnet-project-card > p,
+.dotnet-project-card > .tag-row { grid-column: 1; }
+.dotnet-project-card > span { margin-bottom: 4px; }
+.dotnet-project-card > small {
+  color: var(--line);
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.dotnet-project-card > h3 {
+  margin: 8px 0 0;
+  font-size: clamp(2rem, 5vw, 4.4rem);
+}
+.dotnet-project-card > p { max-width: 760px; margin: 0; font-size: 1rem; line-height: 1.7; }
+.dotnet-project-card > .tag-row { align-self: end; margin-top: 20px; }
+.project-repository-action {
+  display: inline-flex;
+  grid-column: 2;
+  grid-row: 1 / span 5;
+  align-self: end;
+  align-items: center;
+  gap: .55rem;
+  padding: .8rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--line) 38%, transparent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: #eef7ff;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+.project-repository-action:hover {
+  transform: translateY(-3px);
+  border-color: var(--line);
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+@media (max-width: 840px) {
+  .dotnet-project-card { grid-template-columns: 1fr; }
+  .project-repository-action {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+    margin-top: 14px;
+  }
+}
 .featured-project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 .primary-featured-project {

@@ -256,18 +256,23 @@ function ModePage({ locale, mode, navigate }: { locale: Locale; mode: Mode; navi
         {mode === "game" && featuredGameProject && (
           <GameProjectCard project={featuredGameProject} locale={locale} navigate={navigate} featured previewVideo />
         )}
-        <div className={`project-grid${mode === "game" ? " featured-project-grid" : ""}`}>
+        <div className={`project-grid${mode === "game" ? " featured-project-grid" : " dotnet-project-grid"}`}>
           {mode === "game" ? featuredProjects.map((project) => (
             <GameProjectCard key={project.id} project={project} locale={locale} navigate={navigate} previewVideo />
           )) : t.projectSlots[mode].map((project, index) => (
-            <article className="project-card" key={project.title}>
+            <article className="project-card dotnet-project-card" key={project.title}>
               <span>0{index + 1}</span>
+              <small>{project.meta}</small>
               <h3>{project.title}</h3>
               <p>{project.body}</p>
-              <button>
-                {t.modePage.placeholders.links}
+              <div className="tag-row">
+                {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
+              </div>
+              <a className="project-repository-action" href={project.repository} target="_blank" rel="noreferrer">
+                <FaGithub size={17} />
+                {project.linkLabel}
                 <ExternalLink size={16} />
-              </button>
+              </a>
             </article>
           ))}
         </div>
