@@ -696,19 +696,44 @@ p {
 
 .dotnet-project-card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 12px 28px;
-  align-items: start;
-  min-height: 280px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 48px);
+  align-items: center;
 }
 
-.dotnet-project-card > span,
-.dotnet-project-card > small,
-.dotnet-project-card > h3,
-.dotnet-project-card > p,
-.dotnet-project-card > .tag-row { grid-column: 1; }
-.dotnet-project-card > span { margin-bottom: 4px; }
-.dotnet-project-card > small {
+.cinema-cover {
+  margin: 0;
+  padding: clamp(14px, 3vw, 32px);
+  border: 1px solid #264650;
+  background: radial-gradient(ellipse at top, #153844, #09151c 75%);
+  font: 0.75rem/1.4 "Cascadia Code", Consolas, monospace;
+}
+.cinema-cover figcaption { color: #a7eaf6; }
+.cinema-screen {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
+  width: min(60%, 200px);
+  margin: 24px auto;
+  padding-top: 12px;
+  border-top: 3px solid #7ee9ff;
+}
+.cinema-screen span { height: 8px; border-radius: 3px 3px 1px 1px; background: #376170; }
+.cinema-hours { display: flex; justify-content: space-between; color: #b7c8ce; }
+.cinema-track {
+  margin-top: 7px;
+  background: repeating-linear-gradient(90deg, #213843 0 1px, transparent 1px calc(100% / 3));
+}
+.cinema-screening {
+  width: calc(200% / 3);
+  padding: 6px 8px;
+  border: 1px solid #5495a6;
+  background: #163f49;
+  color: #e2fbff;
+}
+.cinema-screening span { display: block; }
+.cinema-conflict { margin-left: calc(100% / 3); border-color: #df896c; background: #542f2a; color: #ffe4d8; }
+.dotnet-project-copy > small {
   color: var(--line);
   font-family: "Cascadia Code", Consolas, monospace;
   font-size: .72rem;
@@ -716,17 +741,15 @@ p {
   letter-spacing: .08em;
   text-transform: uppercase;
 }
-.dotnet-project-card > h3 {
+.dotnet-project-copy > h3 {
   margin: 8px 0 0;
   font-size: clamp(2rem, 5vw, 4.4rem);
 }
-.dotnet-project-card > p { max-width: 760px; margin: 0; font-size: 1rem; line-height: 1.7; }
-.dotnet-project-card > .tag-row { align-self: end; margin-top: 20px; }
+.dotnet-project-copy > p { margin: 0; font-size: 1rem; line-height: 1.7; }
+.dotnet-project-copy > .tag-row { margin-top: 20px; }
+.dotnet-project-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .project-repository-action {
   display: inline-flex;
-  grid-column: 2;
-  grid-row: 1 / span 5;
-  align-self: end;
   align-items: center;
   gap: .55rem;
   padding: .8rem 1rem;
@@ -748,12 +771,7 @@ p {
 
 @media (max-width: 840px) {
   .dotnet-project-card { grid-template-columns: 1fr; }
-  .project-repository-action {
-    grid-column: 1;
-    grid-row: auto;
-    justify-self: start;
-    margin-top: 14px;
-  }
+  .project-grid.dotnet-project-grid { grid-template-columns: 1fr; }
 }
 .featured-project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 

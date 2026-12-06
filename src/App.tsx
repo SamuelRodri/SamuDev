@@ -259,20 +259,42 @@ function ModePage({ locale, mode, navigate }: { locale: Locale; mode: Mode; navi
         <div className={`project-grid${mode === "game" ? " featured-project-grid" : " dotnet-project-grid"}`}>
           {mode === "game" ? featuredProjects.map((project) => (
             <GameProjectCard key={project.id} project={project} locale={locale} navigate={navigate} previewVideo />
-          )) : t.projectSlots[mode].map((project, index) => (
+          )) : t.projectSlots[mode].map((project) => (
             <article className="project-card dotnet-project-card" key={project.title}>
-              <span>0{index + 1}</span>
+              <figure className="cinema-cover">
+                <figcaption>{locale === "es" ? "Diseño de la API · Sala 01" : "API design · Auditorium 01"}</figcaption>
+                <div className="cinema-screen" aria-hidden="true">
+                  {Array.from({ length: 24 }, (_, seat) => <span key={seat} />)}
+                </div>
+                <div className="cinema-hours" aria-hidden="true">
+                  <span>18:00</span><span>19:00</span><span>20:00</span><span>21:00</span>
+                </div>
+                <div className="cinema-track">
+                  <div className="cinema-screening">{locale === "es" ? "Programada" : "Scheduled"}<span>18:00–20:00</span></div>
+                </div>
+                <div className="cinema-track">
+                  <div className="cinema-screening cinema-conflict">409 Conflict<span>19:00–21:00</span></div>
+                </div>
+              </figure>
+              <div className="dotnet-project-copy">
               <small>{project.meta}</small>
               <h3>{project.title}</h3>
               <p>{project.body}</p>
               <div className="tag-row">
                 {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
               </div>
+              <div className="dotnet-project-actions">
               <a className="project-repository-action" href={project.repository} target="_blank" rel="noreferrer">
                 <FaGithub size={17} />
                 {project.linkLabel}
                 <ExternalLink size={16} />
               </a>
+              <a className="project-repository-action" href={project.design} target="_blank" rel="noreferrer">
+                {locale === "es" ? "Ver diseño técnico" : "View technical design"}
+                <ExternalLink size={16} />
+              </a>
+              </div>
+              </div>
             </article>
           ))}
         </div>
