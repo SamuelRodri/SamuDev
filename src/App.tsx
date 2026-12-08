@@ -384,7 +384,7 @@ function ModePage({ locale, mode, navigate }: { locale: Locale; mode: Mode; navi
               itch.io
             </a>
           )}
-          {cv.available ? (
+          {mode === "dotnet" && (cv.available ? (
             <a href={cvUrl(locale)} download={cv.fileName}>
               <Download size={17} />
               {locale === "es" ? "Descargar CV" : "Download CV"}
@@ -394,7 +394,7 @@ function ModePage({ locale, mode, navigate }: { locale: Locale; mode: Mode; navi
               <Download size={17} />
               {locale === "es" ? "CV próximamente" : "CV coming soon"}
             </span>
-          )}
+          ))}
         </div>
       </section>
     </section>
