@@ -8,12 +8,12 @@ type CvDocument = {
 
 export const cvDocuments: Record<Locale, CvDocument> = {
   es: {
-    available: false,
+    available: true,
     fileName: "CV-Samuel-Rodriguez-ES.pdf",
     path: "cv/CV-Samuel-Rodriguez-ES.pdf",
   },
   en: {
-    available: false,
+    available: true,
     fileName: "CV-Samuel-Rodriguez-EN.pdf",
     path: "cv/CV-Samuel-Rodriguez-EN.pdf",
   },
