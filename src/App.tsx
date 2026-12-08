@@ -24,7 +24,7 @@ function App() {
   return (
     <div className="app-shell">
       <div className="grid-glow" aria-hidden="true" />
-      {showConstructionNotice && (
+      {showConstructionNotice && activeMode !== "dotnet" && (
         <aside className="construction-notice" role="status">
           <span className="construction-notice-dot" aria-hidden="true" />
           <p>
